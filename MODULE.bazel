@@ -159,6 +159,11 @@ dnf5 = use_extension(
 dnf5.toolchains()
 use_repo(dnf5, "dnf5_toolchains")
 
+register_toolchains(
+    "//bazel/release:source_toolchain",
+    dev_dependency = True,
+)
+
 register_toolchains("@dnf5_toolchains//:all")
 
 bazel_dep(name = "aspect_rules_py", version = "2.0.0-alpha.10")
