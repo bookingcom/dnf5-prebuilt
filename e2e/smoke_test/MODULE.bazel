@@ -66,29 +66,22 @@ pull(
 http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
 
 http_file(
-    name = "ol9_curl_rpm",
-    downloaded_file_path = "curl-7.76.1-40.el9_8.9.x86_64.rpm",
-    sha256 = "7300400c68f72c78650a0d76cf233deb8860a32771c5b0bb8bc4ee509ac6bb22",
-    urls = ["https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/curl-7.76.1-40.el9_8.9.x86_64.rpm"],
+    name = "ol9_tree_rpm",
+    downloaded_file_path = "tree-1.8.0-10.el9.x86_64.rpm",
+    sha256 = "ef639f13a94896281aba6d001a123ac9b8cd3b617aead291efb960d24ba402a3",
+    urls = ["https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/tree-1.8.0-10.el9.x86_64.rpm"],
 )
 
 http_file(
-    name = "ol9_libcurl_rpm",
-    downloaded_file_path = "libcurl-7.76.1-40.el9_8.9.x86_64.rpm",
-    sha256 = "a522b6ab35fe1118a580537a375ab4f9d41f94b00411497f1d6cdb5e35353dfd",
-    urls = ["https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/getPackage/libcurl-7.76.1-40.el9_8.9.x86_64.rpm"],
+    name = "ol10_tree_amd64_rpm",
+    downloaded_file_path = "tree-2.1.0-8.el10.x86_64.rpm",
+    sha256 = "6bf7d1fefb24002f236e00dc46e2d76de66fe8707b8ff828b000b6f24bbd6645",
+    urls = ["https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackage/tree-2.1.0-8.el10.x86_64.rpm"],
 )
 
 http_file(
-    name = "ol10_curl_amd64_rpm",
-    downloaded_file_path = "curl-8.12.1-4.el10_2.7.x86_64.rpm",
-    sha256 = "bb5750c88205fd6ef6d9775e6c3b347d5c8f644aca27cfa468dfd9130168c79f",
-    urls = ["https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/x86_64/getPackage/curl-8.12.1-4.el10_2.7.x86_64.rpm"],
-)
-
-http_file(
-    name = "ol10_curl_arm64_rpm",
-    downloaded_file_path = "curl-8.12.1-4.el10_2.7.aarch64.rpm",
-    sha256 = "7d2749053b82f0d7802237b7788aef0c7f202f1cea93707bc0d0c25214ff9865",
-    urls = ["https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/aarch64/getPackage/curl-8.12.1-4.el10_2.7.aarch64.rpm"],
+    name = "ol10_tree_arm64_rpm",
+    downloaded_file_path = "tree-2.1.0-8.el10.aarch64.rpm",
+    sha256 = "57139f5d431d2bda52be634dadbac77558b4d9fff1f43102b792e969c300cdcc",
+    urls = ["https://yum.oracle.com/repo/OracleLinux/OL10/baseos/latest/aarch64/getPackage/tree-2.1.0-8.el10.aarch64.rpm"],
 )

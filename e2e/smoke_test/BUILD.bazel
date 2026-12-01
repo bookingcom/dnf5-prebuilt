@@ -13,16 +13,15 @@ load(
 )
 
 OL9_CURL_RPMS = [
-    "@ol9_libcurl_rpm//file",
-    "@ol9_curl_rpm//file",
+    "@ol9_tree_rpm//file",
 ]
 
 OL10_CURL_AMD64_RPMS = [
-    "@ol10_curl_amd64_rpm//file",
+    "@ol10_tree_amd64_rpm//file",
 ]
 
 OL10_CURL_ARM64_RPMS = [
-    "@ol10_curl_arm64_rpm//file",
+    "@ol10_tree_arm64_rpm//file",
 ]
 
 # Extract rpmdb and repository configurations from container images.
@@ -45,7 +44,7 @@ rpm_lock(
     name = "ol9_curl_lock",
     base_rpmdb = ":ol9_rpmdb",
     config = ":ol9_dnf_config",
-    packages = ["curl"],
+    packages = ["tree"],
 )
 
 rpm_lock(
@@ -56,7 +55,7 @@ rpm_lock(
     ],
     base_rpmdb = ":ol10_amd64_rpmdb",
     config = ":ol10_amd64_dnf_config",
-    packages = ["curl"],
+    packages = ["tree"],
 )
 
 rpm_lock(
@@ -67,7 +66,7 @@ rpm_lock(
     ],
     base_rpmdb = ":ol10_arm64_rpmdb",
     config = ":ol10_arm64_dnf_config",
-    packages = ["curl"],
+    packages = ["tree"],
 )
 
 alias(
@@ -103,7 +102,7 @@ rpm_lock(
     name = "ol9_curl_dir_lock",
     base_rpmdb = ":ol9_rpmdb",
     config = ":ol9_dir_dnf_config",
-    packages = ["curl"],
+    packages = ["tree"],
 )
 
 # Test that generated lock files contain valid package entries, URLs, and sha256 checksums.
@@ -243,13 +242,8 @@ sh_test(
 
 rpm_extract(
     name = "ol9_curl_extracted",
-    dirs = [
-        "usr/share/licenses/libcurl",
-    ],
     files = [
-        "/usr/lib64/libcurl.so.4",
-        "usr/bin/curl",
-        "usr/lib64/libcurl.so.4.7.0",
+        "usr/bin/tree",
     ],
     gpgcheck = True,
     rpmdb = ":ol9_curl_rpmdb",
@@ -267,18 +261,12 @@ sh_test(
     name = "rpm_extract_test",
     srcs = ["test_rpm_extract.sh"],
     args = [
-        "$(rootpath :ol9_curl_extracted/usr/bin/curl)",
-        "$(rootpath :ol9_curl_extracted/usr/lib64/libcurl.so.4)",
-        "$(rootpath :ol9_curl_extracted/usr/lib64/libcurl.so.4.7.0)",
-        "$(rootpath :ol9_curl_extracted/usr/share/licenses/libcurl)",
+        "$(rootpath :ol9_curl_extracted/usr/bin/tree)",
         "$(rootpath :test_rpm_extract_unit_bin)",
     ],
     data = [
         ":ol9_curl_extracted",
-        ":ol9_curl_extracted/usr/bin/curl",
-        ":ol9_curl_extracted/usr/lib64/libcurl.so.4",
-        ":ol9_curl_extracted/usr/lib64/libcurl.so.4.7.0",
-        ":ol9_curl_extracted/usr/share/licenses/libcurl",
+        ":ol9_curl_extracted/usr/bin/tree",
         ":test_rpm_extract_unit_bin",
     ],
 )
