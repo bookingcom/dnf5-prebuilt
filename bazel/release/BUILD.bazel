@@ -1,4 +1,5 @@
 load("//bazel:extensions.bzl", "DNF5_VERSION")
+load("//dnf5-prebuilt:defs.bzl", "dnf5_toolchain")
 load(":dist.bzl", "dnf5_dist_dir", "dnf5_distribution", "dnf5_multiplatform_distribution")
 
 # Relocatable dnf5 distribution for the target platform:
@@ -97,5 +98,36 @@ dnf5_multiplatform_distribution(
 dnf5_dist_dir(
     name = "dist_dir",
     dist = ":dist",
+    visibility = ["//visibility:public"],
+)
+
+dnf5_toolchain(
+    name = "dnf5_toolchain",
+    dnf5 = ":dnf5.sh",
+    files = [
+        "@dnf5",
+        "@dnf5//:aliases",
+        "@dnf5//:dnf_conf",
+        "@dnf5//:libdnf5",
+        "@dnf5//:libdnf5-cli",
+        "@dnf5//:libdnf5-deps",
+        "@dnf5//:libdnf5-plugins/actions/actions.conf",
+        "@dnf5//:libdnf5-plugins/expired-pgp-keys/expired-pgp-keys.conf",
+        "@dnf5//:libdnf5-plugins/local/local.conf",
+        "@rpm//:configdir",
+        "@rpm//:rpm_bin",
+        "@rpm//:scripts/sysusers.sh",
+    ] + [
+        "@dnf5//:" + p
+        for p in DNF5_PLUGINS + LIBDNF5_PLUGINS
+    ],
+    rpm = ":rpm.sh",
+    version = DNF5_VERSION,
+)
+
+toolchain(
+    name = "source_toolchain",
+    toolchain = ":dnf5_toolchain",
+    toolchain_type = "//dnf5-prebuilt:toolchain_type",
     visibility = ["//visibility:public"],
 )

@@ -147,3 +147,19 @@ jobs:
         run: >
           bazel --bazelrc=.github/workflows/ci.bazelrc test
           //:buildifier_test //hooks:test
+
+  build_and_test:
+    name: build and test (//...)
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+      - uses: ./.github/actions/setup-bazel
+        with:
+          buildbuddy-endpoint: ${{ vars.BUILDBUDDY_ENDPOINT }}
+          buildbuddy-api-key: ${{ secrets.BUILDBUDDY_API_KEY }}
+      - name: Build //...
+        run: bazel --bazelrc=.github/workflows/ci.bazelrc build //...
+      - name: Test //...
+        run: bazel --bazelrc=.github/workflows/ci.bazelrc test //...

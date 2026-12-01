@@ -12,16 +12,12 @@ toolchain_type(
 current_dnf5_toolchain(
     name = "current_toolchain",
     binary = "dnf5",
-    # Needs a registered dnf5 toolchain, which this repository itself does not
-    # have (see e2e/smoke_test).
-    tags = ["manual"],
     visibility = ["//visibility:public"],
 )
 
 current_dnf5_toolchain(
     name = "current_rpm_toolchain",
     binary = "rpm",
-    tags = ["manual"],
     visibility = ["//visibility:public"],
 )
 
