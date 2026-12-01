@@ -71,9 +71,9 @@ jobs:
         run: >
           bazel --bazelrc=../../.github/workflows/ci.bazelrc run //:${{ matrix.ol10_load_target }}
           --repo_env=DNF5_PREBUILT_DIST_DIR=${{ github.workspace }}/dist
-      - name: Run curl --version in Oracle Linux 10 container
+      - name: Run tree --version in Oracle Linux 10 container
         if: runner.os == 'Linux'
-        run: docker run --network none --rm localhost/e2e-ol10-curl-test:latest curl --version
+        run: docker run --network none --rm localhost/e2e-ol10-curl-test:latest tree --version
       - name: Scratch image e2e test
         working-directory: e2e/scratch_image
         run: >
