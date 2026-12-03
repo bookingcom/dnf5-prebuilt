@@ -71,7 +71,7 @@ osx.frameworks(names = [
 
 # Hermetic Rust toolchain (rpm-sequoia) via rules_rs, linking with the LLVM
 # toolchain above.
-bazel_dep(name = "rules_rs", version = "0.2.5", dev_dependency = True)
+bazel_dep(name = "rules_rs", version = "0.2.6", dev_dependency = True)
 
 rust_toolchains = use_extension(
     "@rules_rs//rs/toolchains:module_extension.bzl",
@@ -118,7 +118,7 @@ bazel_dep(name = "curl", version = "8.23.0", dev_dependency = True)
 bazel_dep(name = "fmt", version = "12.2.1", dev_dependency = True)
 bazel_dep(name = "glib", version = "2.84.4.bcr.3", dev_dependency = True)
 bazel_dep(name = "libxml2", version = "2.15.4", dev_dependency = True)
-bazel_dep(name = "openssl", version = "4.0.3.bcr.1", dev_dependency = True)
+bazel_dep(name = "openssl", version = "4.0.3.bcr.2", dev_dependency = True)
 bazel_dep(name = "sqlite3", version = "3.54.1", dev_dependency = True)
 bazel_dep(name = "zlib", version = "1.4", dev_dependency = True)
 bazel_dep(name = "json-c", version = "0.19", dev_dependency = True)
