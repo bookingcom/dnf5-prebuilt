@@ -1,0 +1,11 @@
+--- a/BUILD.bazel
++++ b/BUILD.bazel
+@@ -26,7 +26,7 @@
+ license_kind(
+     name = "license_kind",
+     full_name = "BSD 3-Clause \"New\" or \"Revised\" License or GNU General Public License v2.0 only",
+-    identifier = "BSD-3-Clause OR GPL-2.0-only",
++    identifier = "LicenseRef-BSD-3-Clause-OR-GPL-2.0-only",
+ )
+ 
+ license(
