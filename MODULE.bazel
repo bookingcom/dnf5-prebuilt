@@ -137,6 +137,14 @@ single_version_override(
     version = "6.1.0.dnf5.2",
 )
 
+# Workaround: libcap@2.27.bcr.4 uses an SPDX expression in license_kind, which
+# package_metadata@0.0.16 rejects.
+single_version_override(
+    module_name = "libcap",
+    patch_strip = 1,
+    patches = ["//bazel:patches/libcap-license-kind.patch"],
+)
+
 # Upstream dnf5 sources with the Bazel overlay from //bazel/dnf5.
 dnf5_extension = use_extension(
     "//bazel:extensions.bzl",
