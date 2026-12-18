@@ -71,7 +71,7 @@ osx.frameworks(names = [
 
 # Hermetic Rust toolchain (rpm-sequoia) via rules_rs, linking with the LLVM
 # toolchain above.
-bazel_dep(name = "rules_rs", version = "0.2.6", dev_dependency = True)
+bazel_dep(name = "rules_rs", version = "0.2.7", dev_dependency = True)
 
 rust_toolchains = use_extension(
     "@rules_rs//rs/toolchains:module_extension.bzl",
