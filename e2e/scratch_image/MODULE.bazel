@@ -14,7 +14,7 @@ bazel_dep(name = "rules_shell", version = "0.10.0")
 bazel_dep(name = "aspect_rules_py", version = "2.0.0-alpha.10")
 bazel_dep(name = "rules_img", version = "0.3.24-20261101-d0a468b")
 bazel_dep(name = "tar.bzl", version = "0.10.10")
-bazel_dep(name = "package_metadata", version = "0.0.15")
+bazel_dep(name = "package_metadata", version = "0.0.16")
 bazel_dep(name = "supply_chain_tools", version = "0.0.3")
 archive_override(
     module_name = "supply_chain_tools",
