@@ -71,7 +71,7 @@ osx.frameworks(names = [
 
 # Hermetic Rust toolchain (rpm-sequoia) via rules_rs, linking with the LLVM
 # toolchain above.
-bazel_dep(name = "rules_rs", version = "0.2.6", dev_dependency = True)
+bazel_dep(name = "rules_rs", version = "0.2.7", dev_dependency = True)
 
 rust_toolchains = use_extension(
     "@rules_rs//rs/toolchains:module_extension.bzl",
@@ -143,6 +143,14 @@ single_version_override(
     module_name = "libcap",
     patch_strip = 1,
     patches = ["//bazel:patches/libcap-license-kind.patch"],
+)
+
+# Workaround: rules_rs@0.2.7 passes raw Cargo license_expression (e.g.
+# "MIT OR Apache-2.0") to license_kind, which package_metadata@0.0.16 rejects.
+single_version_override(
+    module_name = "rules_rs",
+    patch_strip = 1,
+    patches = ["//bazel:patches/rules_rs-license-kind.patch"],
 )
 
 # Upstream dnf5 sources with the Bazel overlay from //bazel/dnf5.
