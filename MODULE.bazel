@@ -145,6 +145,14 @@ single_version_override(
     patches = ["//bazel:patches/libcap-license-kind.patch"],
 )
 
+# Workaround: rules_rs@0.2.7 passes raw Cargo license_expression (e.g.
+# "MIT OR Apache-2.0") to license_kind, which package_metadata@0.0.16 rejects.
+single_version_override(
+    module_name = "rules_rs",
+    patch_strip = 1,
+    patches = ["//bazel:patches/rules_rs-license-kind.patch"],
+)
+
 # Upstream dnf5 sources with the Bazel overlay from //bazel/dnf5.
 dnf5_extension = use_extension(
     "//bazel:extensions.bzl",

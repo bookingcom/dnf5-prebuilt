@@ -1,0 +1,29 @@
+--- a/rs/private/rust_crate.bzl
++++ b/rs/private/rust_crate.bzl
+@@ -11,5 +11,17 @@ load("//rs:rust_library.bzl", "rust_library")
+ load("//rs:rust_proc_macro.bzl", "rust_proc_macro")
+ load(":select_utils.bzl", "platform_label")
+ 
++_IDSTRING_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-"
++
++def _sanitize_license_identifier(expr):
++    if not expr:
++        return "NOASSERTION"
++    if all([c in _IDSTRING_CHARS for c in expr.elems()]):
++        return expr
++    sanitized = "".join([c if c in _IDSTRING_CHARS else "-" for c in expr.elems()])
++    if not sanitized.startswith("LicenseRef-"):
++        sanitized = "LicenseRef-" + sanitized
++    return sanitized
++
+ def rust_crate(
+         name,
+@@ -55,7 +67,7 @@ def rust_crate(
+     if license_expression or license_file:
+         license_kind(
+             name = name + "_license_kind",
+-            identifier = license_expression or "NOASSERTION",
++            identifier = _sanitize_license_identifier(license_expression),
+             full_name = license_expression or "License specified in Cargo license-file",
+         )
+         license(
