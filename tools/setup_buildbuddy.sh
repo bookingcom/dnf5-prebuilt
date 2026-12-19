@@ -30,6 +30,7 @@ common --config=${profile}
 common:buildbuddy --bes_backend=grpcs://${ENDPOINT}
 common:buildbuddy --bes_results_url=https://${ENDPOINT}/invocation/
 common:buildbuddy --remote_cache=grpcs://${ENDPOINT}
+common:buildbuddy --bes_header=x-buildbuddy-api-key=${API_KEY}
 EOF
   if [ "${profile}" = "buildbuddy-rbe" ]; then
     echo "common:buildbuddy-rbe --remote_executor=grpcs://${ENDPOINT}" >> "${target_file}"
