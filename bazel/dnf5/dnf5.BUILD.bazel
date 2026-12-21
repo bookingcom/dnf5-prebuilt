@@ -357,6 +357,7 @@ cc_binary(
         "//conditions:default": [
             "-Wl,--export-dynamic",
             "-rdynamic",
+            "-ldl",
         ],
     }),
     local_defines = DEFINES + [
